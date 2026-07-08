@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prompt-optimization-bench"
+version = "0.1.0"
+description = "Do automatically-optimized prompts (bootstrap few-shot selection, instruction search) beat a bare or hand-written prompt? Measured as held-out accuracy lift on a support-ticket routing task with an org-specific labeling convention"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Taimour Abdul Karim", email = "taimour.a.karim@gmail.com" }]
+keywords = ["prompt-optimization", "few-shot", "dspy", "llm", "evaluation", "claude", "bedrock"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+real = ["anthropic[bedrock]>=0.39"]
+
+[project.scripts]
+prompt-optimization-bench = "promptopt.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/promptopt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
