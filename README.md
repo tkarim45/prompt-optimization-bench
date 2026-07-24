@@ -13,6 +13,13 @@ prompt-optimization-bench --offline        # deterministic keyword fake, no keys
 pytest -q                                  # offline tests — no keys, no network
 ```
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## Why this task
 
 Prompt optimization can only show a real, attributable lift when the task has a rule the model can't
