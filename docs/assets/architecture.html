@@ -185,70 +185,87 @@
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
       <h1>Prompt Optimization Bench — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">Do auto-optimized prompts beat a bare or hand-written one? Bootstrap few-shot vs instruction-search vs baseline/hand-tuned, on org-specific ticket routing.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">Do automatically-optimized prompts actually beat a bare or hand-written one, and which method earns its cost? Two auto-optimizers against a bare zero-shot prompt and a human-written one, on held-out accuracy.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1400 755">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="150" width="540" height="300" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="168" fill="#34d399" font-size="10" font-weight="600">① OPTIMIZERS  ·  4 ways to build the prompt</text>
-<rect x="580" y="150" width="676" height="300" rx="12" fill="rgba(251,113,133,0.04)" stroke="#fb7185" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="594" y="168" fill="#fb7185" font-size="10" font-weight="600">② HELD-OUT EVAL  ·  dev vs test, honest reporting</text>
-<line x1="215" y1="259" x2="250" y2="259" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 172 228 C 211 228, 211 126, 250 126" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 172 290 C 211 290, 211 391, 250 391" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="420" y1="259" x2="455" y2="259" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="625" y1="259" x2="660" y2="259" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="642" y="254" fill="#94a3b8" font-size="8.5" text-anchor="middle">candidates</text>
-<path d="M 788 228 C 827 228, 827 126, 867 126" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="830" y1="259" x2="867" y2="259" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Ticket Routing</text>
-<text x="130" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">org-specific</text>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Baseline</text>
-<text x="335" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">bare prompt</text>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Hand-written</text>
-<text x="335" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">expert prompt</text>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Bootstrap Few-shot</text>
-<text x="335" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">DSPy-style</text>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="540" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Instruction Search</text>
-<text x="540" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">APE-style</text>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-<text x="745" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Claude Haiku</text>
-<text x="745" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">runs each prompt</text>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
-<text x="952" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Held-out Eval</text>
-<text x="952" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">dev vs test</text>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="952" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Report</text>
-<text x="952" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">which optimizer helps</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1400" height="755" fill="url(#grid)"/>
+<rect x="77" y="59" width="905" height="158" rx="12" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="91" y="78" fill="#a78bfa" font-size="10" font-weight="600">① A TASK WITH A LEARNABLE RULE</text>
+<rect x="99" y="299" width="1210" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="113" y="318" fill="#34d399" font-size="10" font-weight="600">② FOUR STRATEGIES, ONE HELD-OUT SET</text>
+<rect x="752" y="529" width="569" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="766" y="548" fill="#22d3ee" font-size="10" font-weight="600">③ THE READ</text>
+<line x1="297" y1="150" x2="443" y2="150" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="370" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">labeled</text>
+<line x1="637" y1="150" x2="784" y2="150" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="710" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">disjoint</text>
+<line x1="540" y1="184" x2="540" y2="349" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="594" y="269" fill="#cbd5e1" font-size="8.5" text-anchor="middle">humans read them</text>
+<line x1="870" y1="184" x2="870" y2="349" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="934" y="269" fill="#cbd5e1" font-size="8.5" text-anchor="middle">everyone scored here</text>
+<line x1="870" y1="431" x2="870" y2="579" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="903" y="508" fill="#cbd5e1" font-size="8.5" text-anchor="middle">the trap</text>
+<line x1="1200" y1="431" x2="1200" y2="579" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1249" y="508" fill="#cbd5e1" font-size="8.5" text-anchor="middle">ties the human</text>
+<rect x="103" y="109" width="194" height="82" rx="7" fill="#0f172a"/>
+<rect x="103" y="109" width="194" height="82" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="200" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Ticket Routing</text>
+<text x="200" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">5 internal teams</text>
+<text x="200" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">org conventions, not intuition</text>
+<rect x="443" y="116" width="194" height="67" rx="7" fill="#0f172a"/>
+<rect x="443" y="116" width="194" height="67" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="540" y="138" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">15-ticket dev pool</text>
+<text x="540" y="156" fill="#94a3b8" font-size="9.0" text-anchor="middle">optimizers may only touch this</text>
+<rect x="784" y="116" width="172" height="67" rx="7" fill="#0f172a"/>
+<rect x="784" y="116" width="172" height="67" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="870" y="138" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">33 held-out tickets</text>
+<text x="870" y="156" fill="#94a3b8" font-size="9.0" text-anchor="middle">every strategy scored here</text>
+<rect x="125" y="349" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="125" y="349" width="150" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="200" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">baseline</text>
+<text x="200" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">bare zero-shot</text>
+<text x="200" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">0.909 test</text>
+<rect x="459" y="349" width="162" height="82" rx="7" fill="#0f172a"/>
+<rect x="459" y="349" width="162" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="540" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">hand-tuned</text>
+<text x="540" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">human writes conventions</text>
+<text x="540" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">0.970 test</text>
+<rect x="792" y="349" width="156" height="82" rx="7" fill="#0f172a"/>
+<rect x="792" y="349" width="156" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="870" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">auto few-shot</text>
+<text x="870" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">bootstrapped · 50 calls</text>
+<text x="870" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">dev 1.000 / test 0.909</text>
+<rect x="1116" y="349" width="167" height="82" rx="7" fill="#0f172a"/>
+<rect x="1116" y="349" width="167" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1200" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">instruction search</text>
+<text x="1200" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">APE/OPRO-style · 79 calls</text>
+<text x="1200" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">dev 0.933 / test 0.970</text>
+<rect x="778" y="579" width="183" height="82" rx="7" fill="#0f172a"/>
+<rect x="778" y="579" width="183" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="870" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Few-shot overfit</text>
+<text x="870" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">perfect on dev, ZERO on test</text>
+<text x="870" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">dev-vs-test exposes it</text>
+<rect x="1105" y="579" width="191" height="82" rx="7" fill="#0f172a"/>
+<rect x="1105" y="579" width="191" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1200" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Instruction search ties</text>
+<text x="1200" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">the human expert prompt</text>
+<text x="1200" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">+6 pts, no human rules</text>
+<text x="40" y="727" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="718" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="727" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="718" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="727" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="718" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="727" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="718" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="727" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Four optimizers</h3></div><ul><li>• baseline (bare) + hand-written expert prompt</li><li>• DSPy-style bootstrap few-shot</li><li>• APE-style instruction search</li></ul></div><div class="card"><div class="card-header"><div class="card-dot rose"></div><h3>Held-out eval</h3></div><ul><li>• real Claude Haiku on Bedrock</li><li>• dev-vs-test reporting exposes overfitting</li><li>• org-specific ticket-routing task</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Finding</h3></div><ul><li>• auto instruction-search matched the expert prompt (+6 pts)</li><li>• auto few-shot bootstrapping overfit dev (1.000) for ZERO test lift</li><li>• the trap only shows when you split dev/test</li></ul></div></div>
-    <p class="footer">prompt-optimization-bench · anthropic[bedrock] · DSPy-style bootstrap + APE-style search · held-out eval</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>The task has to have a rule the model can't guess</h3></div><ul><li>• prompt optimization can only show an attributable lift when the task has a convention the model cannot infer from general knowledge but CAN learn from examples or an instruction</li><li>• so tickets route to five internal teams where the conventions cut against the surface reading: a slow dashboard goes to DataPlatform not Infra, a login failure after a deploy goes to Security not Infra, and "export my invoices" is Billing not DataPlatform</li><li>• gold labels are objective because the conventions define them, so the accuracy delta measures the PROMPT rather than label noise</li><li>• the optimizers may only touch a 15-ticket dev pool; every strategy is scored on the same 33 held-out tickets</li></ul></div><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Four strategies, same model, same budget</h3></div><ul><li>• baseline: a bare zero-shot prompt, 0 build calls, 0.909 test</li><li>• hand-tuned: a human instruction spelling out the conventions, 0 build calls, 0.970 test</li><li>• auto few-shot: DSPy-style bootstrapped demos, 50 build calls, dev 1.000 and test 0.909</li><li>• instruction search: APE/OPRO-style generated instructions scored on dev, 79 build calls, dev 0.933 and test 0.970</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>The two optimizers disagreed, and only one worked</h3></div><ul><li>• instruction search matched the human expert prompt (+6 points) without a human writing the rules, recovering expert knowledge from 15 labeled examples</li><li>• few-shot bootstrapping was a trap: it found a demo set scoring a PERFECT 1.000 on dev and 0.909 on test, identical to the bare baseline, so it optimized itself straight into overfitting</li><li>• which part of the prompt you optimize decides whether it helps: here the conventions were better captured as an explicit instruction than inferred from a handful of demos</li><li>• the discipline that separates them is a held-out test set and reporting dev next to test; without it the overfit result would have looked like a 1.000 win</li></ul></div></div>
+    <p class="footer">prompt-optimization-bench · Claude Haiku 4.5 on AWS Bedrock · DSPy-style bootstrap + APE-style instruction search · held-out eval</p>
   </div>
 <script>
     async function copyAsImage(btn) {
